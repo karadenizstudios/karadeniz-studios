@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Karadeniz Studios - Canlı Oyun Alanı</title>
+    <style>
+        /* 🎨 CSS: Karadeniz'in hırçın suları temalı modern arayüz */
+        body {
+            background-color: #0b132b; 
+            color: #f1f5f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        h1 {
+            color: #00b4d8; 
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        /* 🎮 Oyun Kutusu */
+        .oyun-kutusu {
+            background-color: #1c2541; 
+            max-width: 450px;
+            margin: 20px auto;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #3b82f6; 
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+        }
+        .oyun-baslik {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+        input[type="number"] {
+            background-color: #0b132b;
+            border: 1px solid #3b82f6;
+            color: white;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            width: 80px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        /* ⚡ Tetikleme Butonu */
+        .tahmin-butonu {
+            display: block;
+            background-color: #0077b6;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px auto;
+            transition: 0.3s;
+        }
+        .tahmin-butonu:hover {
+            background-color: #0096c7; 
+            box-shadow: 0 0 12px rgba(0, 180, 216, 0.6);
+        }
+        /* 📢 Mesaj Ekranı */
+        #mesaj {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+            color: #38bdf8;
+            min-height: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌊 KARADENİZ STUDIOS 🌊</h1>
+    <p class="subtitle">Resmi Canlı Oyun Platformu</p>
+
+    <div class="oyun-kutusu">
+        <div class="oyun-baslik">🎲 Sayı Bilme Oyunu (v1.0 Live)</div>
+        <p style="color: #94a3b8; font-size: 15px; margin-bottom: 20px;">
+            Sistem 1 ile 5 arasında rastgele bir sayı tuttu. Tahmin et bakalım!
+        </p>
+        
+        <input type="number" id="tahminGirişi" min="1" max="5" placeholder="-">
+        <button class="tahmin-butonu" onclick="tahminEt()">TAHMİN ET</button>
+        
+        <div id="mesaj">1 ile 5 arasında bir sayı tahmin et:</div>
+    </div>
+
+    <script>
+        // Oyun ilk açıldığında 1 ile 5 arasında rastgele sayı tutuyoruz (.random() mantığı)
+        let rastgeleSayi = Math.floor(Math.random() * 5) + 1;
+
+        function tahminEt() {
+            // Kullanıcının kutuya yazdığı cevabı alıyoruz (readln() mantığı)
+            let inputAlani = document.getElementById("tahminGirişi");
+            let mesajAlani = document.getElementById("mesaj");
+            let cevap = parseInt(inputAlani.value);
+
+            if (isNaN(cevap) || cevap < 1 || cevap > 5) {
+                mesajAlani.style.color = "#ef4444"; // Kırmızı uyarı
+                mesajAlani.innerText = "Lütfen 1 ile 5 arasında bir sayı gir kanka!";
+                return;
+            }
+
+            // While döngüsü yerine buton her tıklandığında if-else mantığıyla kontrol ediyoruz
+            if (cevap === rastgeleSayi) {
+                mesajAlani.style.color = "#22c55e"; // Yeşil tebrik
+                mesajAlani.innerText = "🎉 Tebrikler! Cevap doğru.";
+                
+                // Oyun bittiği için 3 saniye sonra yeni bir sayı tutalım ki tekrar oynanabilsin
+                setTimeout(function() {
+                    rastgeleSayi = Math.floor(Math.random() * 5) + 1;
+                    mesajAlani.style.color = "#38bdf8";
+                    mesajAlani.innerText = "Yeni sayı tutuldu! Hadi tekrar tahmin et:";
+                    inputAlani.value = "";
+                }, 3000);
+
+            } else {
+                mesajAlani.style.color = "#f59e0b"; // Turuncu yanlış tahmin
+                mesajAlani.innerText = "❌ Yanlış tahmin! Tekrar dene:";
+                inputAlani.value = "";
+                inputAlani.focus();
+            }
+        }
+    </script>
+
+</body>
+</html>
